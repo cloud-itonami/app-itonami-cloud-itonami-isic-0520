@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0520
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.ligniteminingopscoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0520")
+  (:iri-base "https://itonami.cloud/ns/lignite-mining-ops-coordination#")
+
+  (class :lignite-mining-ops-coordination/LigniteProductionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:lignite-mining-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :lignite-mining-ops-coordination/entityId)
+    (:required [:lignite-mining-ops-coordination/entityId :lignite-mining-ops-coordination/shiftDate :lignite-mining-ops-coordination/extractedTonnage :lignite-mining-ops-coordination/moistureContent :lignite-mining-ops-coordination/calorificValue :lignite-mining-ops-coordination/shiftLead :lignite-mining-ops-coordination/isVerified])
+    (:invariant "Every production record must have a valid shiftDate and extractedTonnage > 0 before entering the advise phase.")
+    (:meaning "Entry point for production data into the governance workflow"))
+
+  (class :lignite-mining-ops-coordination/MaintenanceSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:lignite-mining-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :lignite-mining-ops-coordination/entityId)
+    (:required [:lignite-mining-ops-coordination/entityId :lignite-mining-ops-coordination/equipmentId :lignite-mining-ops-coordination/scheduledStart :lignite-mining-ops-coordination/scheduledEnd :lignite-mining-ops-coordination/maintenanceType :lignite-mining-ops-coordination/estimatedDowntimeHours :lignite-mining-ops-coordination/isApproved])
+    (:invariant "No governance decision may be committed without passing through the decide phase; human-approval interrupt is mandatory when requiresHumanAp")
+    (:meaning "Central governance authority coordinating decisions across all phases"))
+
+  (class :lignite-mining-ops-coordination/SafetyConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:lignite-mining-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :lignite-mining-ops-coordination/entityId)
+    (:required [:lignite-mining-ops-coordination/entityId :lignite-mining-ops-coordination/concernCategory :lignite-mining-ops-coordination/severityLevel :lignite-mining-ops-coordination/reportedAt :lignite-mining-ops-coordination/reportedBy :lignite-mining-ops-coordination/isResolved :lignite-mining-ops-coordination/resolutionNotes])
+    (:invariant "The advisor must produce a recommendation for every production record before the governor phase begins.")
+    (:meaning "Advisory layer that evaluates production records and maintenance schedules before governance"))
+
+  (class :lignite-mining-ops-coordination/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:lignite-mining-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :lignite-mining-ops-coordination/entityId)
+    (:required [:lignite-mining-ops-coordination/entityId :lignite-mining-ops-coordination/decisionType :lignite-mining-ops-coordination/rationale :lignite-mining-ops-coordination/decidedAt :lignite-mining-ops-coordination/requiresHumanApproval :lignite-mining-ops-coordination/approverId])
+    (:invariant "Any SafetyConcernFlag with severityLevel >= 4 must automatically trigger a GovernanceDecision of type 'escalate'.")
+    (:meaning "Escalation mechanism for safety concerns exceeding severity threshold"))
+
+  (class :lignite-mining-ops-coordination/MiningPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:lignite-mining-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :lignite-mining-ops-coordination/entityId)
+    (:required [:lignite-mining-ops-coordination/entityId :lignite-mining-ops-coordination/phaseName :lignite-mining-ops-coordination/startedAt :lignite-mining-ops-coordination/completedAt :lignite-mining-ops-coordination/isActive :lignite-mining-ops-coordination/sequenceOrder])
+    (:invariant "AuditLedgerEntry.isImmutable must always be true; no update or delete operation is permitted on existing entries.")
+    (:meaning "Ensures the audit trail is append-only and tamper-evident"))
+
+  (class :lignite-mining-ops-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:lignite-mining-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :lignite-mining-ops-coordination/entityId)
+    (:required [:lignite-mining-ops-coordination/entityId :lignite-mining-ops-coordination/actionPerformed :lignite-mining-ops-coordination/actorId :lignite-mining-ops-coordination/occurredAt :lignite-mining-ops-coordination/previousState :lignite-mining-ops-coordination/newState :lignite-mining-ops-coordination/isImmutable])
+    (:invariant "A MiningPhase cannot transition from 'govern' to 'decide' unless all associated SafetyConcernFlags with severityLevel >= 3 are resolved or e")
+    (:meaning "Guards state transitions in the langgraph StateGraph"))
+
+  (relation :lignite-mining-ops-coordination/productionRecordBelongsToPhase
+    (:from :lignite-mining-ops-coordination/LigniteProductionRecord)
+    (:to :lignite-mining-ops-coordination/MiningPhase)
+    (:foreign-key :lignite-mining-ops-coordination/entityId))
+
+  (relation :lignite-mining-ops-coordination/maintenanceScheduleForEquipment
+    (:from :lignite-mining-ops-coordination/MaintenanceSchedule)
+    (:to :lignite-mining-ops-coordination/MiningPhase)
+    (:foreign-key :lignite-mining-ops-coordination/entityId))
+
+  (relation :lignite-mining-ops-coordination/safetyConcernTriggeredDecision
+    (:from :lignite-mining-ops-coordination/SafetyConcernFlag)
+    (:to :lignite-mining-ops-coordination/GovernanceDecision)
+    (:foreign-key :lignite-mining-ops-coordination/entityId))
+
+  (relation :lignite-mining-ops-coordination/governanceDecisionAuditedBy
+    (:from :lignite-mining-ops-coordination/GovernanceDecision)
+    (:to :lignite-mining-ops-coordination/AuditLedgerEntry)
+    (:foreign-key :lignite-mining-ops-coordination/entityId))
+
+  (relation :lignite-mining-ops-coordination/productionRecordReviewedBy
+    (:from :lignite-mining-ops-coordination/LigniteProductionRecord)
+    (:to :lignite-mining-ops-coordination/GovernanceDecision)
+    (:foreign-key :lignite-mining-ops-coordination/entityId))
+
+  (action :lignite-mining-ops-coordination/log-production-record
+    (:target :lignite-mining-ops-coordination/LigniteProductionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new lignite production record for a given shift, capturing tonnage, moisture, and calorific value."))
+
+  (action :lignite-mining-ops-coordination/approve-maintenance-schedule
+    (:target :lignite-mining-ops-coordination/MaintenanceSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a pending maintenance schedule, setting isApproved to true and recording the approval in the audit ledger."))
+
+  (action :lignite-mining-ops-coordination/flag-safety-concern
+    (:target :lignite-mining-ops-coordination/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a new safety concern flag with category, severity, and reporter information for governor review."))
+
+  (action :lignite-mining-ops-coordination/resolve-safety-concern
+    (:target :lignite-mining-ops-coordination/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a safety concern as resolved with resolution notes, triggering an audit ledger entry."))
+
+  (action :lignite-mining-ops-coordination/commit-governance-decision
+    (:target :lignite-mining-ops-coordination/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commit a governance decision after human approval, transitioning the associated mining phase to the next state."))
+
+  (action :lignite-mining-ops-coordination/hold-mining-phase
+    (:target :lignite-mining-ops-coordination/MiningPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Place a mining phase on hold pending further review, pausing the langgraph StateGraph execution."))
+
+)
