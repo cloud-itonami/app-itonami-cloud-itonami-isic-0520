@@ -8,11 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace commitGovernanceDecision {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approverId: {
-      displayName: 'ApproverId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,14 +29,8 @@ export namespace commitGovernanceDecision {
       nullable: false;
       type: 'timestamp';
     };
-    decidedAt: {
-      displayName: 'DecidedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    decisionType: {
-      displayName: 'DecisionType';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -40,12 +40,6 @@ export namespace commitGovernanceDecision {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,17 +53,35 @@ export namespace commitGovernanceDecision {
       nullable: false;
       type: 'string';
     };
-    rationale: {
-      displayName: 'Rationale';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    requiresHumanApproval: {
-      displayName: 'RequiresHumanApproval';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace commitGovernanceDecision {
   };
 
   /**
-   * Commit a governance decision after human approval, transitioning the associated mining phase to the next state.
+   * Record a verified crosswalk edge from ISIC-0520.
    */
   export interface Params {
-    readonly approverId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decidedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly decisionType: ActionParam.PrimitiveType<'string'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly rationale: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresHumanApproval?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace commitGovernanceDecision {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Commit a governance decision after human approval, transitioning the associated mining phase to the next state.
+     * Record a verified crosswalk edge from ISIC-0520.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: commitGovernanceDecision.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<commitGovernanceDecision.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Commit a governance decision after human approval, transitioning the associated mining phase to the next state.
+ * Record a verified crosswalk edge from ISIC-0520.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [approverId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} decidedAt
- * @param {ActionParam.PrimitiveType<"string">} decisionType
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} rationale
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresHumanApproval]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface commitGovernanceDecision extends ActionDefinition<commitGovernanceDecision.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'commitGovernanceDecision';
-    description: 'Commit a governance decision after human approval, transitioning the associated mining phase to the next state.';
-    displayName: 'Commit Governance Decision';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-0520.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      GovernanceDecision: {
+      Isic0520CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: commitGovernanceDecision.ParamsDefinition;
-    rid: 'ri.action.commit-governance-decision';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'commit-governance-decision';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: commitGovernanceDecision.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'commitGovernanceDecision';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'commit-governance-decision';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const commitGovernanceDecision: commitGovernanceDecision = {
-  apiName: 'commitGovernanceDecision',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'commit-governance-decision',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

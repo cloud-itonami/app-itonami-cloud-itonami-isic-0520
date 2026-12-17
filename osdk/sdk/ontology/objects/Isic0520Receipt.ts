@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MiningPhase } from './MiningPhase.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
+import type { Isic0520SchemeEntry } from './Isic0520SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LigniteProductionRecord {
+export namespace Isic0520Receipt {
   export type PropertyKeys =
-    | 'calorificValue'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'extractedTonnage'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'moistureContent'
-    | 'shiftDate'
-    | 'shiftLead'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly phaseRecords: MiningPhase.ObjectSet;
-    readonly reviewDecisions: GovernanceDecision.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0520SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CalorificValue'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly calorificValue: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,21 +58,9 @@ export namespace LigniteProductionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExtractedTonnage'
-     */
-    readonly extractedTonnage: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +70,39 @@ export namespace LigniteProductionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MoistureContent'
+     *   display name: 'ReceiptId'
      */
-    readonly moistureContent: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ShiftDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftLead'
+     *   display name: 'RootCid'
      */
-    readonly shiftLead: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace LigniteProductionRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LigniteProductionRecord, LigniteProductionRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0520Receipt, Isic0520Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LigniteProductionRecord.Props = keyof LigniteProductionRecord.Props,
-  > = $Osdk.Instance<LigniteProductionRecord, OPTIONS, K>;
+    K extends keyof Isic0520Receipt.Props = keyof Isic0520Receipt.Props,
+  > = $Osdk.Instance<Isic0520Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LigniteProductionRecord.Props = keyof LigniteProductionRecord.Props,
+    K extends keyof Isic0520Receipt.Props = keyof Isic0520Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LigniteProductionRecord extends $ObjectTypeDefinition {
+export interface Isic0520Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LigniteProductionRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0520Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LigniteProductionRecord.ObjectSet;
-    props: LigniteProductionRecord.Props;
-    linksType: LigniteProductionRecord.Links;
-    strictProps: LigniteProductionRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'LigniteProductionRecord';
-    description: 'A logged record of lignite extraction volume, quality metrics, and shift-level output for a given mining day.';
-    displayName: 'Lignite Production Record';
+    objectSet: Isic0520Receipt.ObjectSet;
+    props: Isic0520Receipt.Props;
+    linksType: Isic0520Receipt.Links;
+    strictProps: Isic0520Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0520Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0520.';
+    displayName: 'ISIC-0520 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface LigniteProductionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phaseRecords: $ObjectMetadata.Link<MiningPhase, true>;
-      reviewDecisions: $ObjectMetadata.Link<GovernanceDecision, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic0520SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CalorificValue'
+       *   display name: 'CanonicalTargetId'
        */
-      calorificValue: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,21 +193,9 @@ export interface LigniteProductionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExtractedTonnage'
-       */
-      extractedTonnage: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +205,39 @@ export interface LigniteProductionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MoistureContent'
+       *   display name: 'ReceiptId'
        */
-      moistureContent: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftLead'
+       *   display name: 'RootCid'
        */
-      shiftLead: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface LigniteProductionRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LigniteProductionRecord';
+    rid: 'ri.Isic0520Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LigniteProductionRecord = {
+export const Isic0520Receipt = {
   type: 'object',
-  apiName: 'LigniteProductionRecord',
+  apiName: 'Isic0520Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LigniteProductionRecord',
+    rid: 'ri.Isic0520Receipt',
   },
-} satisfies LigniteProductionRecord & { internalDoNotUseMetadata: { rid: string } } as LigniteProductionRecord;
+} satisfies Isic0520Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0520Receipt;

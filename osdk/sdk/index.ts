@@ -1,23 +1,16 @@
-export {
-  approveMaintenanceSchedule,
-  commitGovernanceDecision,
-  flagSafetyConcern,
-  holdMiningPhase,
-  logProductionRecord,
-  resolveSafetyConcern,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  GovernanceDecision,
-  LigniteProductionRecord,
-  MaintenanceSchedule,
-  MiningPhase,
-  SafetyConcernFlag,
+  RepositoryAnchor,
+  Isic0520ConceptNode,
+  Isic0520CrosswalkEdge,
+  Isic0520Receipt,
+  Isic0520SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
